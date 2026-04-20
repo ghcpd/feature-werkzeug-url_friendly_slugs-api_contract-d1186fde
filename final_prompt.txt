@@ -1,0 +1,48 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: pallets/werkzeug
+- Local repo: /tmp/bugbash_feature-werkzeug-url_friendly_slugs-api_contract-d1186fde_gpt-5.4_xzc98vnd/repo  (read & edit files here)
+- Docker container: bugbash-82a7b0cb  (test here, repo mounted at /repo)
+
+## Problem Statement
+## File upload filenames changed after upgrading
+
+Hi, I recently upgraded Werkzeug to the latest version and now all the filenames in my file upload system are different. I have a Flask app where users can upload files and I store them on disk using the filename cleaning utility. Before the upgrade, a file uploaded as "My cool photo.jpg" would get saved as "My_cool_photo.jpg". After the upgrade, the same file is now being saved as "My-cool-photo.jpg" (with hyphens instead of underscores).
+
+This is breaking things for me because I have existing files stored with underscores, and when users try to re-download them, the system generates a filename with hyphens and can't find the old file anymore. Also some of our backend processing scripts have patterns that expect underscores in uploaded filenames.
+
+I have a lot of user-uploaded content that was stored with underscore-separated names and now new uploads use hyphens. This creates an inconsistency in my storage directory and breaks file lookups.
+
+Is this an intentional change? I didn't see anything in the changelog about it. Could this be related to some kind of unicode normalization update or maybe a dependency version change? I'm running Python 3.11 on Ubuntu 22.04.
+
+I'd be happy to provide more details if needed. For now I've pinned to the previous version to avoid more issues, but it would be great to understand if this was planned or a regression.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-82a7b0cb bash -c "cd /repo && pip install -e '.[dev]' && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-werkzeug-url_friendly_slugs-api_contract-d1186fde_gpt-5.4_xzc98vnd/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-82a7b0cb bash -c "cd /repo && python3 -m pytest tests/test_utils.py::test_secure_filename -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-werkzeug-url_friendly_slugs-api_contract-d1186fde_gpt-5.4_xzc98vnd/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-werkzeug-url_friendly_slugs-api_contract-d1186fde_gpt-5.4_xzc98vnd/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-82a7b0cb bash -c "cd /repo && python3 -m pytest tests/test_utils.py::test_secure_filename -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-werkzeug-url_friendly_slugs-api_contract-d1186fde_gpt-5.4_xzc98vnd/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
